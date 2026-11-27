@@ -1,0 +1,82 @@
+---
+title: What Do Students Need to Do for Themselves?
+author: Yair Mau
+date: 2026-11-27
+description: Teaching scientific judgment in the age of AI.
+---
+
+## The claim we keep hearing
+
+A familiar argument now circulates in our corridors and faculty meetings. AI agents write code, produce graphs, run statistical analyses and build simulations. Given what these tools can already do, perhaps we can ease some of our technical requirements in programming, mathematics and statistics. Which skills do students still need to master for themselves?
+
+This argument deserves to be taken at its strongest. The tools are capable and improving rapidly. They can flag collinearity, pseudoreplication or a poorly specified model without being asked. A defense of technical training that rests on "the tools make mistakes" will weaken as the tools improve. So let us grant the harder case. If the machine can supply both the technique and the correct diagnostic warning, what do students still need to learn by doing?
+
+I focus here on mathematics and programming because they are closest to my own teaching and experience, but very similar arguments are made about reading papers and writing theses. The question arises wherever an activity serves two purposes at once. We ask students to produce an analysis, design an experiment or write an argument because the result matters. We also ask them to do it because something happens to their thinking in the course of producing it. AI makes it easier to obtain the result. The educational question is what happens to the learning along the way.
+
+## What a finished analysis conceals
+
+An experienced researcher brings a great deal to the apparently simple act of reading an analysis. A glance at a design matrix can suggest that two variables will be difficult to distinguish. A first look at a dataset can bring to mind several ways of slicing it, each answering a slightly different question. These expectations are part of what cognitive psychologists call **schemas**. Once formed, they operate so effortlessly that experts can underestimate how much work they do when reading AI-generated results.
+
+A student may follow every step of the same analysis and still have difficulty deciding where to begin with a fresh dataset. A clean script and a lucid explanation make that gap especially easy to miss. Every modeling choice seems reasonable once someone has made it. Faced with a new question, the student has to recognize that there is a choice to make at all.
+
+## Understanding and the problem of supervision
+
+One practical test of understanding is the ability to run a model in your head. What do you expect to happen if you drop this variable, double the sample or shift the lag? Even a rough prediction gives you something against which to judge the result.
+
+Some scientific judgment is tacit. A line on a graph "looks wrong" before the researcher can say exactly why, an instance of what Michael Polanyi called **tacit knowledge**. An AI warning can draw a student's attention to a problem they would otherwise have missed. But to decide what the warning means for the scientific claim, the student still needs some understanding of how the data were generated and what the analysis assumes.
+
+A common proposal is that students should learn to supervise AI-generated work. That is a reasonable ambition, but how do people become competent supervisors? Lisanne Bainbridge described a related difficulty as the **ironies of automation**: as a system takes over routine operations, the human operator gets less practice with the process they must take over when something goes wrong.
+
+An analysis script written by AI poses its own version of that problem. The code is available for inspection, yet the student meets it after a series of decisions has already been made. A variable has been excluded, a time window chosen, an unusual observation retained. Reading the code reveals what was done. How do students learn to recognize which of those decisions could reasonably have gone another way, and which would matter if it did?
+
+## What can we safely delegate?
+
+David Krakauer distinguishes between **complementary** and **competitive** cognitive artifacts. A map can be complementary. Using it to plan a route draws your attention to how roads and landmarks fit together, and the mental map you build helps you find your way even after you put the map away. Turn-by-turn GPS navigation can be competitive. By supplying each successive turn, it lets you reach the same destination while forming little sense of how you got there. The distinction depends partly on how we use the tool: the same phone can support either kind of navigation.
+
+Dependence on a tool can be a perfectly sensible bargain. Few of us can light a fire with flint, and we are right to rely on matches. In a curriculum, the bargain depends on three considerations:
+
+1. How reliably the tool will be available when students need it.
+2. What else students learn while acquiring the skill themselves.
+3. Whether students need the skill themselves to tell when the tool has got it wrong.
+
+These questions can lead to different answers within a single assignment. I am glad to let an agent remember the name and arguments of a Python function. I still want a student to understand why changing the order of two operations changes the result.
+
+The teaching objective matters too. Suppose an agent suggests several possible explanations for an unexpected result. If the exercise is about choosing between explanations, that is a good starting point. If the aim is for students to generate plausible explanations themselves, the same suggestion does much of the intellectual work for them.
+
+## Two kinds of friction
+
+Learning in technical courses involves two kinds of friction. Some of it has little educational value. A package dependency can consume an afternoon intended for studying population dynamics, and helping a student resolve it quickly gives that afternoon back.
+
+Other difficulties are bound up with what we hope students will learn. Decomposing a messy scientific question into variables, predicting what a plot will show and tracking down a logical error all require students to make their thinking explicit enough to test it. Debugging is the scientific method in miniature: hypothesis, prediction, isolation and test, repeated hundreds of times with immediate feedback. Robert Bjork calls struggles of this kind **desirable difficulties**: effort during learning that slows apparent progress but makes understanding durable.
+
+An AI tool can relieve either kind of friction. A field experiment by Bastani and colleagues with nearly a thousand high-school mathematics students shows why the distinction matters. Students who practiced with a general-purpose GPT-4 interface did better on practice problems, yet later scored **17% lower on an unassisted exam** than students who had practiced without AI. A version designed to guide students with hints largely eliminated that penalty. How the tool helped during practice determined what students could later do on their own.
+
+## Learning now, and learning in ten years
+
+Some results of the experiment we are running can be observed within a semester. Others will only become visible in roughly ten years, when today's students are leading projects, supervising others and deciding which results to trust, whether in research, industry or government. A student may do well throughout a degree while missing experiences they will later need to draw on. By the time that gap becomes apparent, we may have taught several cohorts in much the same way.
+
+There is a cost on the other side, too. Time spent mastering a procedure students could safely delegate comes out of a finite curriculum, and in many of our courses the basic shape of teaching has barely changed.
+
+On the shorter timescale, we can begin learning now. After students complete a familiar assignment with AI, we can give them a fresh case in which one important assumption has changed. Do they notice? What do they do differently? Their responses can shape the next offering of the course. Whether they will recognize a similar issue years later, in a project of their own, only the longer timescale will tell.
+
+Such questions reach beyond a single course. What one lecturer takes for granted in the third year may depend on what another asked students to practice in the first. Looking across a degree, three questions seem worth considering together:
+
+1. **Where are our AI-free checkpoints?** Which foundational skills must students still demonstrate without assistance, through supervised problem-solving, live debugging or oral defense, so we know their schemas have actually formed?
+
+2. **When do we turn the tools on?** At what point in a task would assistance help students practice the judgment we care about? What understanding must they bring so they can use AI as a complementary tool, and recognize when a fluent explanation has given them a false sense of mastery?
+
+3. **How do we grade judgment instead of output?** If a clean script or regression table no longer proves understanding, how do we shift assessment toward pre-run predictions, diagnosing flawed AI-generated analyses and defending modeling choices?
+
+## Read more
+
+**Schemas.** Sweller, J. (1988). [Cognitive load during problem solving: Effects on learning](https://doi.org/10.1207/s15516709cog1202_4). *Cognitive Science*, 12(2), 257–285.
+
+**Tacit knowledge.** Polanyi, M. (1966). *The Tacit Dimension*. Doubleday.
+
+**Ironies of automation.** Bainbridge, L. (1983). [Ironies of automation](https://doi.org/10.1016/0005-1098(83)90046-8). *Automatica*, 19(6), 775–779.
+
+**Complementary and competitive cognitive artifacts.** Krakauer, D. (2016). [Will A.I. harm us? Better to ask how we'll reckon with our hybrid nature](https://nautil.us/will-ai-harm-us-better-to-ask-how-well-reckon-with-our-hybrid-nature-236098). *Nautilus*.
+
+**Desirable difficulties.** Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about Knowing* (pp. 185–205). MIT Press.
+
+**AI assistance and learning.** Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122). *PNAS*, 122(26), e2422633122.

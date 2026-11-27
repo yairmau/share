@@ -2,6 +2,7 @@
 title: ""
 listing:
   contents:
+    - student-judgment-ai/index.qmd
     - research-vault/index.qmd
     - five-levels-ai-agents/index.qmd
     - i-chatbot/index.qmd

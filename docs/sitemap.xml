@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://yairmau.com/share/research-vault/index.html</loc>
-    <lastmod>2026-11-16T19:17:39.956Z</lastmod>
-  </url>
-  <url>
-    <loc>https://yairmau.com/share/i-chatbot/index.html</loc>
-    <lastmod>2026-11-16T18:57:07.833Z</lastmod>
-  </url>
-  <url>
-    <loc>https://yairmau.com/share/five-levels-ai-agents/index.html</loc>
-    <lastmod>2026-11-16T19:17:44.091Z</lastmod>
+    <loc>https://yairmau.com/share/student-judgment-ai/index.html</loc>
+    <lastmod>2026-11-27T13:51:17.202Z</lastmod>
   </url>
   <url>
     <loc>https://yairmau.com/share/index.html</loc>
-    <lastmod>2026-11-16T19:04:24.677Z</lastmod>
+    <lastmod>2026-11-27T13:39:05.982Z</lastmod>
+  </url>
+  <url>
+    <loc>https://yairmau.com/share/five-levels-ai-agents/index.html</loc>
+    <lastmod>2026-11-17T15:01:16.522Z</lastmod>
+  </url>
+  <url>
+    <loc>https://yairmau.com/share/i-chatbot/index.html</loc>
+    <lastmod>2026-11-16T12:21:56.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://yairmau.com/share/research-vault/index.html</loc>
+    <lastmod>2026-11-17T15:01:16.523Z</lastmod>
   </url>
 </urlset>
