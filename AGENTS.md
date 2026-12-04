@@ -71,7 +71,15 @@ into `docs/`, and GitHub Pages serves `docs/` from `main`, so **pushing to
 - `noindex: true` behavior comes from the `<meta name="robots">` tag in
   `includes.html` — these pages are intentionally not meant to be indexed by
   search engines, only reachable by direct link.
-- Quarto tables don't collapse into stacked "card" rows on narrow screens the
-  way some Jekyll themes do — they just get a horizontal scrollbar. That's a
-  deliberate choice not to introduce `data-label` markup for one-off tables;
-  don't add responsive-table CSS unless asked.
+- On narrow screens (≤576px), every table with a header row turns into stacked
+  cards, one per row. A script in `includes.html` copies each column's header
+  onto its cells as `data-label` and picks the card heading; the CSS is in
+  `styles.css`. The heading is the first cell, with its column header as a
+  small label above it, or "Header value · second cell"
+  when every first-column cell is 3 characters or fewer (e.g. "Week 1 ·
+  Precise instructions"). Write tables as plain Markdown: they need no extra
+  markup. Tables without a header row are left alone.
+- Pandoc sizes pipe-table columns by the number of dashes under each header
+  (e.g. `|--|-------|------------|----------------|`), which helps wide tables
+  with uneven columns. A table can extend past the text column on wide screens
+  by wrapping it in `::: {.column-page}` … `:::`.

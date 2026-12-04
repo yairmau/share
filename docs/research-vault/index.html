@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,6 +12,9 @@
 
 <title>A personal research librarian – Yair Mau</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -75,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b65e0acc1123cb31b45e68ef6c5ac2c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a27243b90021574ef3168da70d308622.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2be5591bb5a32667cc05a650338a7e4c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c2ad3c8fb8ca5c189a2635fadc25215f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -120,6 +123,29 @@ gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
      The SVG favicon itself is set by `favicon:` in _quarto.yml. -->
 <link rel="icon" href="../share/archive/logo/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../share/archive/logo/apple-touch-icon.png">
+<!-- Card-style tables on narrow screens: copy each column's header text onto
+     its cells as data-label, and mark the cells that form each card's heading.
+     The CSS is in styles.css. Tables in the .qmd files need no extra markup. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("main table").forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    table.classList.add("stack-on-mobile");
+    var rows = Array.from(table.querySelectorAll("tbody tr"));
+    // Short first column (e.g. week or level numbers): heading is "Header value · second cell".
+    var shortKey = rows.every(function (tr) { return tr.children[0] && tr.children[0].textContent.trim().length <= 3; });
+    rows.forEach(function (tr) {
+      Array.from(tr.children).forEach(function (cell, i) { cell.setAttribute("data-label", heads[i] || ""); });
+      tr.children[0].classList.add("card-head");
+      if (shortKey && tr.children[1]) {
+        tr.children[0].classList.add("card-key");
+        tr.children[1].classList.add("card-head");
+      }
+    });
+  });
+});
+</script>
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -133,7 +159,8 @@ gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo">
+    <img src="../archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo light-content">
+    <img src="../archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Yair Mau</span>
@@ -240,7 +267,7 @@ gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
 <section id="set-one-up-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="set-one-up-yourself">Set one up yourself</h2>
 <p>This prompt won’t recreate the exact setup above — tools and APIs change — but it gives any AI agent enough to build the same idea with you, and to walk you through each step rather than assuming you know git, Zotero or the command line already.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>I want to set up a personal "research librarian": an AI agent that keeps a folder of my research material organized and builds a linked wiki out of it, so I can ask it questions about what I've read instead of searching for it myself.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>I want to set up a personal "research librarian": an AI agent that keeps a folder of my research material organized and builds a linked wiki out of it, so I can ask it questions about what I've read instead of searching for it myself.</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>First ask me: which AI tool and editor I'll run you in (VS Code with a coding assistant is the best fit, since you'll need to run scripts and git commands, not just read and write files), whether I already use Zotero or another reference manager, and whether I'm comfortable with git — I may not be, so explain anything you set up in plain language as you go, and check before running anything that changes or deletes files.</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -251,7 +278,7 @@ gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>3. A small script that watches my Zotero library for items with that tag, and for each one, pulls its metadata and my highlights/notes into the vault's raw folder, along with the full text extracted from the PDF — not the PDF itself.</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>4. A short standing-rules file that you read every session, which tells you: process new raw material into the wiki, cite the exact source for every claim you write, and if you're not sure of something, write it as an open question instead of guessing.</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Once that's working, ask me what else I want you to pull in beyond papers — talks, clippings, web pages, whatever I read or watch for my research — and how I'd like each of those captured.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Once that's working, ask me what else I want you to pull in beyond papers — talks, clippings, web pages, whatever I read or watch for my research — and how I'd like each of those captured.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="my-own-setup" class="level2">
 <h2 class="anchored" data-anchor-id="my-own-setup">My own setup</h2>
@@ -346,13 +373,14 @@ templates/    note templates</code></pre>
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

@@ -1,1 +1,29 @@
 /* css styles */
+
+/* Card-style tables on narrow screens: each row becomes a card. Its heading is
+   the first cell, or "Header value · second cell" when the first column is short
+   (e.g. "Week 1 · Precise instructions"). Other cells get their column header
+   as a small label. Classes and data-label are set by the script in includes.html. */
+@media (max-width: 576px) {
+  main table.stack-on-mobile, main table.stack-on-mobile tbody,
+  main table.stack-on-mobile tr, main table.stack-on-mobile td { display: block; width: 100% !important; }
+  main table.stack-on-mobile thead, main table.stack-on-mobile colgroup { display: none; }
+  main table.stack-on-mobile tr { border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 1rem; padding: 0.5rem 0.85rem; }
+  main table.stack-on-mobile > tbody > tr > td { border: none; box-shadow: none; padding: 0.3rem 0; }
+  main table.stack-on-mobile > tbody > tr > td:empty { display: none; }
+  main table.stack-on-mobile td:not(.card-head)[data-label]::before {
+    content: attr(data-label); display: block; font-size: 0.8em; font-weight: bold;
+    text-transform: uppercase; letter-spacing: 0.03em; color: #6c757d; }
+  main table.stack-on-mobile > tbody > tr > td.card-head { display: inline; padding: 0; font-weight: bold; font-size: 1.1em; }
+  main table.stack-on-mobile > tbody > tr > td.card-head:empty { display: none; }
+  main table.stack-on-mobile td.card-key::before { content: attr(data-label) " "; }
+  main table.stack-on-mobile td.card-key:not(:empty)::after { content: "\00a0·\00a0"; }
+  main table.stack-on-mobile > tbody > tr > td.card-head + td:not(.card-head) { padding-top: 0.6rem; }
+}
+@media (max-width: 576px) {
+  /* When the heading is the first cell alone, show its column header above it */
+  main table.stack-on-mobile > tbody > tr > td.card-head:first-child:not(.card-key) { display: block; }
+  main table.stack-on-mobile td.card-head:first-child:not(.card-key)[data-label]::before {
+    content: attr(data-label); display: block; font-size: 0.73em; font-weight: bold;
+    text-transform: uppercase; letter-spacing: 0.03em; color: #6c757d; }
+}

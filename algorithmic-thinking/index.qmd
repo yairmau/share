@@ -1,0 +1,133 @@
+---
+title: "Teaching Algorithmic Thinking: Two Introductory Courses"
+author: Yair Mau
+date: 2026-11-30
+description: A proposal for two 12-week courses that teach algorithmic thinking directly, with code as its tool and AI introduced once the foundations are in place.
+---
+
+## The problem
+
+Until now, algorithmic thinking was taught as a side effect of learning a language. Students learned Python syntax and wrote programs by hand. Through the effort of making those programs work, they learned to break problems into steps, keep track of state and reason about loops.
+
+AI has removed that effort. A student can now get working code without doing the thinking that writing it used to force. If we carry on as before, we grade output that an AI can produce, which measures little and teaches less. In one field experiment, students who practiced with an unrestricted AI did better during practice but scored 17% lower on a later exam without it ([Bastani et al., 2025](https://doi.org/10.1073/pnas.2422633122)).
+
+## Rationale
+
+Teaching students how to use AI tools would take little time. Prompting takes minutes to learn, and the tools change every few months. What stays valuable is what the tools cannot supply: knowing how to break a problem down, what to ask for, and whether the result does what was intended. We therefore propose teaching algorithmic thinking directly, as a mode of thinking, with code as its tool and AI introduced once the foundations are in place.
+
+The changes we propose are modest. Thinking before coding, tracing by hand, learning through concrete projects and grading understanding rather than output were sound teaching all along. AI has made them urgent, and the courses would improve on what we have now even without it.
+
+## Two courses
+
+We propose two 12-week courses.
+
+- **Course 1: Foundations of algorithmic thinking.** This course covers the core ideas: precise instructions, state, decisions, repetition, organizing information, decomposition, divide and conquer, and checking results. Weeks 1–8 build these ideas without AI, and AI enters in week 9.
+- **Course 2: Further modes of algorithmic thinking.** This course adds more advanced ideas: how cost grows, operating on whole arrays, tables and relations, divide and conquer, greedy choices, remembering answers, networks, randomness, change in small steps, simple rules that produce complex behavior, and how neural networks learn. AI is available throughout, but students predict and plan before they generate code.
+
+## The spirit of the courses
+
+1. **Fundamentals as modes of thinking.** Each week is named after an idea, such as making decisions or divide and conquer. The language feature comes in as the tool for that idea. Ideas outlast any language or tool.
+2. **Concrete before abstract.** Every week is built around a mini project from everyday life. The project is the reason to learn the concept, and it reuses what earlier weeks taught.
+3. **Paper and code together.** Each idea is met first on the blackboard, with paper and cards, and coded in Python within the same week.
+4. **Reading fluency over writing fluency.** Students write enough small programs by hand to read, trace and judge code. Memorizing syntax is unnecessary.
+5. **Working with AI.** The goal is the mental machinery to direct an AI and to check that what it produced does what was intended. When a result is unexpected, students learn to ask whether it comes from faulty logic, in their request or in the code, or from something true that they had not anticipated. From week 9 of Course 1, AI writes more of the code, and students read, test and judge it.
+
+## The programs, week by week
+
+The two programs follow. After them, we turn to what other universities are doing, what the research says, and the objections we expect.
+
+### Course 1: Foundations of algorithmic thinking
+
+Course 1 starts from zero and gives students the core modes of algorithmic thinking, with the Python basics to express them. By the end, they can plan a program on paper, build it, read code written by others or by an AI, and judge whether it does what was intended.
+
+::: {.column-page}
+
+| Week | Idea | Tools | Mini projects and examples |
+|--|-------|------------|----------------|
+| 1 | Precise instructions | What an algorithm is: sequence, unambiguous steps, input and output. Python: running a script, `print`, `input`, reading an error message | On paper, one student describes a drawing of simple shapes and a partner reproduces it without seeing it; the class finds which instructions were ambiguous. A recipe followed literally shows the same problem. In Python, a program asks for your name and birth year and says when you turn 100. |
+| 2 | Keeping track | Variables and assignment, state, data types (`int`, `float`, `str`), arithmetic operators, type conversion, hand tracing with a trace table | A bill splitter takes the total, the tip percentage and the number of people, and prints each share rounded to the cent. Students trace it by hand and predict the output for three inputs before running it. A unit converter (km and miles, °C and °F) gives extra practice. |
+| 3 | Making decisions | Booleans, comparison operators, logical operators (`and`, `or`, `not`), conditionals (`if`, `elif`, `else`), nested conditions | Rock-paper-scissors against the computer, which chooses with the `random` module. Students first write all nine combinations as a table on paper, then turn the table into conditions. A ticket-price calculator by age, with a discount on Tuesdays. |
+| 4 | Doing things many times | `while` loops, `for` loops with `range`, counters and accumulators, loop conditions, `break` | A number-guessing game: the computer picks a number from 1 to 100, answers “higher” or “lower” and counts the attempts. Playing it on paper first, students discover that halving the range is the best strategy. A receipt totaler reads prices until a 0 and prints the total and the number of items. |
+| 5 | Patterns in repetition | Common loop patterns: max and min, linear search with early exit, counting; nested loops | A step tracker receives 30 daily step counts and reports the best and worst day, the average, and the first day over 10,000. Bubble sort, first with a row of six cards on the desk, swapping neighbors until nothing moves, then in code with nested loops. Students count the passes. |
+| 6 | Organizing information | Lists: indexing, slicing, `append` and `remove`, membership with `in`, `len`, `for` loops over lists | A shopping list. The user types items until “done”, and the program refuses duplicates, removes items as they are bought and shows how many are left. Stronger students add prices and a total, or group the items by supermarket aisle. |
+| 7 | Building with pieces | Functions: parameters, return values, scope; decomposition into small functions; strings as sequences | Hangman. Students plan the pieces on paper first: choosing a word, showing progress (“\_ a \_ \_ \_”), checking a guess and counting lives. Each function is tested on its own before the game is assembled. |
+| 8 | Remembering structure | Dictionaries: keys, values, lookup, looping over items; reading text and CSV files | A word counter reads a public-domain story, counts every word (ignoring case and punctuation) and prints the ten most common. A contact book stores names with phone numbers and birthdays, and answers whose birthday falls this month. |
+|  | **Checkpoint (no AI)** | Paper tracing and a short live coding task |  |
+| 9 | Is this right? | Testing with known cases, edge cases, `assert`, systematic debugging (hypothesis, prediction, test), the step-by-step debugger. **AI enters:** solve it yourself, then compare with the AI | A bug hunt in printed versions of earlier projects with planted errors. Students write tests for the bill splitter: what about zero people, or a negative tip? They solve a small task, ask an AI for its version, and explain the differences. |
+| 10 | Divide and conquer | Recursion: base case, recursive case, the call stack; recursion on lists and on 2D grids (lists of lists) | Russian dolls: open each doll until the smallest (the base case). Merge sort by hand: eight cards are split until single, then merged in pairs, and the steps are counted against bubble sort. A maze drawn as a grid of walls and corridors is solved on paper by marking dead ends, then coded as a recursive solver that tries each direction and backtracks. Coding merge sort is optional. |
+| 11 | Reading and judging code | Code reading and tracing, testing AI-generated code, spotting quiet errors (off-by-one, wrong condition, unhandled edge cases) | Students receive AI-written versions of hangman and the maze solver with quiet errors, such as a repeated letter costing two lives or a solver stepping off the edge of the grid. They write tests that expose the errors. For each surprise, they decide whether it is a bug or correct behavior they had not expected. |
+| 12 | From question to program | Planning on paper (decomposition, data structures, test cases), then building with AI; combining all earlier tools | Each student chooses a project, such as a study timetable, a budget tracker, a quiz game or an exercise log. They submit a one-page paper plan before writing any code, build the project with AI, and defend it in a 10-minute oral exam. In the oral, they explain one part and predict the effect of a change. |
+
+:::
+
+### Course 2: Further modes of algorithmic thinking
+
+Course 2 builds on Course 1 with more powerful modes of thinking: efficiency, whole-array and table thinking, recursion revisited, optimization, networks, randomness, models that unfold step by step, and a first look at how neural networks learn. It assumes students have taken a first course in linear algebra. Several weeks open doors that other courses explore in depth; here students learn enough to recognize each idea and to keep learning on their own. Students use AI throughout, but they predict and plan before they generate code, and they verify what comes back.
+
+::: {.column-page}
+
+| Week | Idea | Tools | Mini projects and examples |
+|--|-------|------------|----------------|
+| 1 | How cost grows | Counting operations, timing code with the `time` module, growth rates (linear, quadratic, logarithmic), the idea of Big-O notation; binary search | Students time bubble sort and merge sort on lists of 1,000, 10,000 and 100,000 numbers, plot the results, and predict how long a million would take. The guessing game revisited: why does any number up to a million take at most 20 guesses? A word is found in a sorted list of 100,000 words with linear and binary search, counting comparisons. |
+| 2 | Operating on everything at once | NumPy arrays, element-wise operations, Boolean masks, aggregations (`sum`, `mean`, `max`) along an axis | The step tracker from Course 1 rewritten without loops: one line for the average, one for the days over 10,000. A year of daily temperatures as an array: monthly means, the hottest week, and every day colder than the day before. Students first write the loop version, then the array version, and check that both agree. |
+| 3 | Tables and relations | pandas DataFrames: selecting, filtering, sorting, grouping with `groupby`, joining two tables with `merge` | A table of personal expenses: spending per category and per month, and the three most expensive weeks. A second table maps shops to categories and is joined to the first. On paper first, students sort and group printed rows by hand, then match them with the code. |
+| 4 | Divide and conquer, and trying every path | Merge sort and quicksort in code, recursion trees, choosing a pivot; backtracking as recursion that undoes its choices | Sorting a large playlist by play count with both methods, then finding quicksort’s weak spot: an already sorted list with a naive pivot. The queens puzzle on a 4×4 board on paper, then a Sudoku solver that fills a cell, checks the rules, and backs up when stuck. |
+| 5 | Taking the best step now | Greedy algorithms; sorting by a key; counterexamples that show when greedy fails | Making change with the fewest coins works greedily with coins of 1, 2, 5 and 10. With coins of 1, 3 and 4, greedy pays 6 as 4 + 1 + 1, while 3 + 3 is better. Scheduling the most meetings in a day by always taking the one that ends earliest. |
+| 6 | Remembering answers | Dynamic programming: memoization with dictionaries, building tables bottom-up | Ways to climb a staircase taking one or two steps at a time: the plain recursive version slows down sharply, and a dictionary of saved answers fixes it. Counting paths across a grid, first by filling in a table on paper. |
+| 7 | Thinking in networks | Graphs: nodes and edges, adjacency lists as dictionaries of lists; breadth-first search with a queue (`collections.deque`) and shortest paths; depth-first search in passing | A friendship network: who has the most friends, and who are the friends of friends? The fewest train changes between two stations on a metro map. The maze from Course 1 revisited as a graph: breadth-first search finds the shortest route, where the recursive solver found just any route. |
+| 8 | Randomness as a tool | The `random` module, Monte Carlo simulation, repeating experiments and averaging results | Estimating π by throwing random darts at a square and counting how many land inside the circle, watching the estimate improve with more darts. The chance of rolling a total of 7 with two dice, simulated and then checked against the exact answer. A supermarket queue with random arrivals: how many cashiers keep the wait under five minutes? |
+| 9 | Change in small steps | Time-step simulation: the current state plus a rule for change gives the next state (Euler’s method); step size and accuracy; plotting with `matplotlib` | A cup of coffee cooling toward room temperature, simulated minute by minute and compared with a thermometer reading. A population of rabbits that grows until food runs short. Students halve the time step and watch how the answer changes, then ask how small is small enough. |
+| 10 | Simple rules, complex behavior | Cellular automata on 2D arrays, neighborhoods, updating a whole grid at once; simple agent-based models | Conway’s Game of Life: four rules, played on squared paper first, then animated in code. A forest fire spreading across a grid of trees, where the density of trees decides whether the fire burns out or sweeps through. A rumor spreading through the friendship network from week 7, day by day. |
+| 11 | How a network learns | A neuron as a weighted sum plus a threshold; a layer as a matrix multiplication in NumPy; an error measure; training as small steps downhill (gradient descent), with slopes estimated by nudging each weight; backpropagation named as the fast way to do the same | On paper, a single neuron decides pass or fail from hours studied and hours slept, and students adjust its weights by hand until it separates the examples. XOR shows what no single neuron can do, and a hidden layer fixes it. In code, a tiny network learns to separate two clouds of points, or to recognize letters drawn on a 5×5 grid, while students watch the error fall. |
+| 12 | Capstone | Combining modes, with AI writing much of the code; planning, testing and verification by the students | A project of the students’ choosing, such as a route planner, a timetable scheduler or a simulation of a bike-sharing system. Students write the plan and the tests before generating code, and defend the result in an oral exam. |
+
+:::
+
+## What others are doing
+
+Several leading departments have reached similar conclusions: they keep the fundamentals, and they add code comprehension and practice without AI.
+
+- **University of Washington** redesigned its intro sequence, which is open to all majors, in autumn 2026 under the title [Learning to Program, Not to Code](https://courses.cs.washington.edu/courses/cse12x/26au/26au-whats-new.html). Its argument is that AI amplifies the skill of its user: the better students are at programming, the better the software they will produce with AI. Grades now weigh supervised assessments without AI more heavily, AI is allowed on take-home projects, and AI literacy is taught in a separate course.
+- **Brown University.** Fisler, Krishnamurthi and Littman [argue](https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/) that an AI agent is a “flaky compiler”: powerful, but ambiguous and unreliable. Introductory courses should therefore teach program plans, test plans and reading code before writing it, so that students can stand behind the code they produce. They tried these ideas in an experimental course in spring 2026, with 19 students who had already had a semester of programming.
+- **UC San Diego** runs [CS1-LLM](https://www.raspberrypi.org/blog/integrating-generative-ai-into-introductory-programming-classes/), an intro course where two thirds of the students are not CS majors. Its exams test reading, testing and debugging code. The instructors report that some students felt too dependent on AI, and they are rebalancing toward foundational skills.
+- **Fu Jen Catholic University** in Taiwan teaches a [human-first Python course for non-CS majors](https://link.springer.com/chapter/10.1007/978-3-032-33997-3_20). Students attempt each problem themselves before using AI, then compare their code with the AI’s.
+- A 2026 [curriculum framework for undergraduate CS in the AI era](https://arxiv.org/html/2606.07545v1) stresses the lasting importance of abstraction, decomposition and algorithmic reasoning.
+
+## What the research says
+
+- **AI too early gives the feeling of learning without the learning.** In a field experiment with nearly 1,000 high-school students in Turkey, those who practiced with an unrestricted GPT-4 did 48% better during practice but scored 17% lower on a later exam without it. They also did not notice that they had learned less. A version that gave hints instead of answers largely avoided the harm ([Bastani et al., 2025](https://doi.org/10.1073/pnas.2422633122)). Novice programmers using AI assistants likewise struggled once asked to [work without them](https://arxiv.org/html/2507.22900).
+- **Learners misjudge their own progress.** Conditions that speed up performance during training can fail to produce lasting learning, while some difficulties during training improve long-term performance. Learners also tend to read fast progress as real learning ([Bjork, 1994](https://serc.carleton.edu/resources/36564.html)). These “desirable difficulties” explain why removing all friction can backfire.
+- **The weakest students are hurt most.** Stronger students tend to benefit from AI, while struggling students can experience [an illusion of competence](https://arxiv.org/html/2611.14664). Teaching foundations first is also an equity measure.
+- **Hand tracing works.** Students taught an [explicit strategy for tracing code](https://faculty.washington.edu/ajko/papers/Xie2018TracingStrategies.pdf) on paper scored higher on tracing problems than a control group. Reading and tracing code are the skills needed to check AI output.
+- **Paper exercises can scaffold coding.** [Parsons problems](https://web.eecs.umich.edu/~xwanghci/papers/ICER22.pdf), where students arrange shuffled lines of code, help novices learn to write code.
+- **Unplugged activities are promising but thinly evaluated.** [CS Unplugged](https://link.springer.com/chapter/10.1007/978-3-319-98355-4_29) is widely used, but it has had relatively little systematic evaluation, mostly with schoolchildren. We therefore pair each paper activity with coding in the same week, and use tracing and Parsons problems as the main paper work.
+
+## Anticipated objections
+
+**“AI can write code now, so programming is a solved problem.”** Writing syntax is largely solved, and these courses spend little time on it. Deciding what to ask for, and judging whether the result does what was intended, remain open problems. That is what the courses teach.
+
+**“Just teach students to use AI.”** Prompting takes minutes to learn, and the tools change every few months. The University of Washington reached the same conclusion and moved AI literacy to a separate course.
+
+**“Students will use AI at home anyway.”** That is why most of the grade comes from work done in class without AI: paper checks, live tracing and oral exams. AI is welcome in the second half of Course 1 and throughout Course 2.
+
+**“Why teach by hand what a machine does better?”** Schools kept teaching arithmetic after calculators arrived, because number sense is what lets you notice a wrong answer. Hand tracing plays the same role for code.
+
+**“Tracing cannot keep up with the amount of code an AI writes.”** That is true, and the Brown authors make the same point. Tracing small programs builds the mental model of how code runs; for larger AI-written programs, students rely on plans and tests, which weeks 9, 11 and 12 of Course 1 teach.
+
+**“Isn’t this a risky experiment?”** Each component rests on established teaching practice and research, and the overall shift returns to fundamentals. Like any course, it will be reviewed as it runs, for example by comparing students’ results on assessments without AI with previous years.
+
+## References and further reading
+
+- Allen School, University of Washington (2026). [Learning to Program, Not to Code: A Vision Statement for CSE 12X and AI](https://courses.cs.washington.edu/courses/cse12x/26au/26au-whats-new.html).
+- Bastani, H. et al. (2025). [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122). PNAS 122(26).
+- Bell, T. & Vahrenhold, J. (2018). [CS Unplugged: How Is It Used, and Does It Work?](https://link.springer.com/chapter/10.1007/978-3-319-98355-4_29) Springer.
+- Bjork, R. A. (1994). [Memory and metamemory considerations in the training of human beings](https://serc.carleton.edu/resources/36564.html). In J. Metcalfe & A. Shimamura (Eds.), Metacognition: Knowing about Knowing (pp. 185–205). MIT Press.
+- Chen, H.-L. (2026). [Supporting Non-CS Undergraduates’ Logical Problem Solving Through Generative AI](https://link.springer.com/chapter/10.1007/978-3-032-33997-3_20). LTEC 2026, Springer CCIS vol. 3106.
+- Fisler, K., Krishnamurthi, S. & Littman, M. (2026). [Teaching Novice Computing and Programming in the Agentic AI Era](https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/). Communications of the ACM.
+- Hou, X., Ericson, B. & Wang, X. (2022). [Using Adaptive Parsons Problems to Scaffold Write-Code Problems](https://web.eecs.umich.edu/~xwanghci/papers/ICER22.pdf). ICER 2022.
+- Mau, Y. (2026). [What Do Students Need to Do for Themselves?](../student-judgment-ai/)
+- Porter, L. & Zingaro, D. [CS1-LLM at UC San Diego](https://www.raspberrypi.org/blog/integrating-generative-ai-into-introductory-programming-classes/). Raspberry Pi Foundation.
+- [Outcome Over Learning? Evidence from Student Use of AI Code Assistants for Unit Test Writing](https://arxiv.org/html/2611.14664) (2026). arXiv.
+- [Reshaping Undergraduate Computer Science Education in the Generative AI Era](https://arxiv.org/html/2606.07545v1) (2026). arXiv.
+- [New Kid in the Classroom: Exploring Student Perceptions of AI Coding Assistants](https://arxiv.org/html/2507.22900) (2025). arXiv.
+- Xie, B., Nelson, G. L. & Ko, A. J. (2018). [An Explicit Strategy to Scaffold Novice Program Tracing](https://faculty.washington.edu/ajko/papers/Xie2018TracingStrategies.pdf). SIGCSE 2018.

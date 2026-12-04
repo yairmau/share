@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Yair Mau</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -39,10 +42,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b65e0acc1123cb31b45e68ef6c5ac2c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a27243b90021574ef3168da70d308622.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2be5591bb5a32667cc05a650338a7e4c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c2ad3c8fb8ca5c189a2635fadc25215f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -113,9 +116,32 @@ gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
      The SVG favicon itself is set by `favicon:` in _quarto.yml. -->
 <link rel="icon" href="./share/archive/logo/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="./share/archive/logo/apple-touch-icon.png">
+<!-- Card-style tables on narrow screens: copy each column's header text onto
+     its cells as data-label, and mark the cells that form each card's heading.
+     The CSS is in styles.css. Tables in the .qmd files need no extra markup. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("main table").forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    table.classList.add("stack-on-mobile");
+    var rows = Array.from(table.querySelectorAll("tbody tr"));
+    // Short first column (e.g. week or level numbers): heading is "Header value · second cell".
+    var shortKey = rows.every(function (tr) { return tr.children[0] && tr.children[0].textContent.trim().length <= 3; });
+    rows.forEach(function (tr) {
+      Array.from(tr.children).forEach(function (cell, i) { cell.setAttribute("data-label", heads[i] || ""); });
+      tr.children[0].classList.add("card-head");
+      if (shortKey && tr.children[1]) {
+        tr.children[0].classList.add("card-key");
+        tr.children[1].classList.add("card-head");
+      }
+    });
+  });
+});
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -128,7 +154,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -155,7 +181,8 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo">
+    <img src="./archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo light-content">
+    <img src="./archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Yair Mau</span>
@@ -200,7 +227,24 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1795730400000" data-listing-file-modified-sort="1795855770269" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1563">
+<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1795989600000" data-listing-file-modified-sort="1796374052662" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3563">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./algorithmic-thinking/index.html" class="no-external">Teaching Algorithmic Thinking: Two Introductory Courses</a>
+</h3>
+<div class="delink listing-description"><a href="./algorithmic-thinking/index.html" class="no-external">
+<p>A proposal for two 12-week courses that teach algorithmic thinking directly, with code as its tool and AI introduced once the foundations are in place.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./algorithmic-thinking/index.html" class="no-external">
+<div class="listing-date">
+Nov 30, 2026
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1795730400000" data-listing-file-modified-sort="1796371544060" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1563">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./student-judgment-ai/index.html" class="no-external">What Do Students Need to Do for Themselves?</a>
@@ -217,7 +261,7 @@ Nov 27, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1794780000000" data-listing-file-modified-sort="1794856659956" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1719">
+<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1794780000000" data-listing-file-modified-sort="1796371544060" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1719">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./research-vault/index.html" class="no-external">A personal research librarian</a>
@@ -234,7 +278,7 @@ Nov 16, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1794002400000" data-listing-file-modified-sort="1794856664091" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3019">
+<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1794002400000" data-listing-file-modified-sort="1796371544059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3019">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./five-levels-ai-agents/index.html" class="no-external">Five Levels of AI Agents for Research</a>
@@ -251,7 +295,7 @@ Nov 7, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1794002400000" data-listing-file-modified-sort="1795856052553" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2064">
+<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1794002400000" data-listing-file-modified-sort="1796371544060" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2064">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./i-chatbot/index.html" class="no-external">I, Chatbot</a>
@@ -322,13 +366,14 @@ Nov 7, 2026
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

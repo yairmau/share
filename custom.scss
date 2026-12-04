@@ -160,6 +160,15 @@ code {
   font-size: 1.1*$font-size-base;
 }
 
+// Inline code in text, lists and tables: light background and body-colored
+// text, instead of the dark code-block background the theme applies by default.
+:is(p, li, td) code:not(.sourceCode) {
+  background-color: #eef1f4;
+  color: $body-color;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+
 // Navigation bar
 .navbar{
   font-weight: bold;

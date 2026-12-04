@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/algorithmic-thinking/index.html",
       "/student-judgment-ai/index.html",
       "/research-vault/index.html",
       "/five-levels-ai-agents/index.html",

@@ -3,3 +3,26 @@
      The SVG favicon itself is set by `favicon:` in _quarto.yml. -->
 <link rel="icon" href="/share/archive/logo/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/share/archive/logo/apple-touch-icon.png">
+<!-- Card-style tables on narrow screens: copy each column's header text onto
+     its cells as data-label, and mark the cells that form each card's heading.
+     The CSS is in styles.css. Tables in the .qmd files need no extra markup. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("main table").forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    table.classList.add("stack-on-mobile");
+    var rows = Array.from(table.querySelectorAll("tbody tr"));
+    // Short first column (e.g. week or level numbers): heading is "Header value · second cell".
+    var shortKey = rows.every(function (tr) { return tr.children[0] && tr.children[0].textContent.trim().length <= 3; });
+    rows.forEach(function (tr) {
+      Array.from(tr.children).forEach(function (cell, i) { cell.setAttribute("data-label", heads[i] || ""); });
+      tr.children[0].classList.add("card-head");
+      if (shortKey && tr.children[1]) {
+        tr.children[0].classList.add("card-key");
+        tr.children[1].classList.add("card-head");
+      }
+    });
+  });
+});
+</script>

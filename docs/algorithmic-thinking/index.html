@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Yair Mau">
+<meta name="dcterms.date" content="2026-11-30">
+<meta name="description" content="A proposal for two 12-week courses that teach algorithmic thinking directly, with code as its tool and AI introduced once the foundations are in place.">
+
+<title>Teaching Algorithmic Thinking: Two Introductory Courses – Yair Mau</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../archive/logo/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a27243b90021574ef3168da70d308622.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c2ad3c8fb8ca5c189a2635fadc25215f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-43N4LS3BPR"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-43N4LS3BPR', { 'anonymize_ip': true});
+</script>
+<meta name="robots" content="noindex, nofollow">
+<!-- Favicon fallbacks: .ico for older browsers, PNG for phone home screens.
+     The SVG favicon itself is set by `favicon:` in _quarto.yml. -->
+<link rel="icon" href="../share/archive/logo/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../share/archive/logo/apple-touch-icon.png">
+<!-- Card-style tables on narrow screens: copy each column's header text onto
+     its cells as data-label, and mark the cells that form each card's heading.
+     The CSS is in styles.css. Tables in the .qmd files need no extra markup. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("main table").forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll("thead th")).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    table.classList.add("stack-on-mobile");
+    var rows = Array.from(table.querySelectorAll("tbody tr"));
+    // Short first column (e.g. week or level numbers): heading is "Header value · second cell".
+    var shortKey = rows.every(function (tr) { return tr.children[0] && tr.children[0].textContent.trim().length <= 3; });
+    rows.forEach(function (tr) {
+      Array.from(tr.children).forEach(function (cell, i) { cell.setAttribute("data-label", heads[i] || ""); });
+      tr.children[0].classList.add("card-head");
+      if (shortKey && tr.children[1]) {
+        tr.children[0].classList.add("card-key");
+        tr.children[1].classList.add("card-head");
+      }
+    });
+  });
+});
+</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo light-content">
+    <img src="../archive/logo/phi-mark-white.svg" alt="Yair Mau" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Yair Mau</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://yairmau.com/"> 
+<span class="menu-text">← Back to yairmau.com</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Teaching Algorithmic Thinking: Two Introductory Courses</h1>
+</div>
+
+<div>
+  <div class="description">
+    A proposal for two 12-week courses that teach algorithmic thinking directly, with code as its tool and AI introduced once the foundations are in place.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Yair Mau </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 30, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
+<p>Until now, algorithmic thinking was taught as a side effect of learning a language. Students learned Python syntax and wrote programs by hand. Through the effort of making those programs work, they learned to break problems into steps, keep track of state and reason about loops.</p>
+<p>AI has removed that effort. A student can now get working code without doing the thinking that writing it used to force. If we carry on as before, we grade output that an AI can produce, which measures little and teaches less. In one field experiment, students who practiced with an unrestricted AI did better during practice but scored 17% lower on a later exam without it (<a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., 2025</a>).</p>
+</section>
+<section id="rationale" class="level2">
+<h2 class="anchored" data-anchor-id="rationale">Rationale</h2>
+<p>Teaching students how to use AI tools would take little time. Prompting takes minutes to learn, and the tools change every few months. What stays valuable is what the tools cannot supply: knowing how to break a problem down, what to ask for, and whether the result does what was intended. We therefore propose teaching algorithmic thinking directly, as a mode of thinking, with code as its tool and AI introduced once the foundations are in place.</p>
+<p>The changes we propose are modest. Thinking before coding, tracing by hand, learning through concrete projects and grading understanding rather than output were sound teaching all along. AI has made them urgent, and the courses would improve on what we have now even without it.</p>
+</section>
+<section id="two-courses" class="level2">
+<h2 class="anchored" data-anchor-id="two-courses">Two courses</h2>
+<p>We propose two 12-week courses.</p>
+<ul>
+<li><strong>Course 1: Foundations of algorithmic thinking.</strong> This course covers the core ideas: precise instructions, state, decisions, repetition, organizing information, decomposition, divide and conquer, and checking results. Weeks 1–8 build these ideas without AI, and AI enters in week 9.</li>
+<li><strong>Course 2: Further modes of algorithmic thinking.</strong> This course adds more advanced ideas: how cost grows, operating on whole arrays, tables and relations, divide and conquer, greedy choices, remembering answers, networks, randomness, change in small steps, simple rules that produce complex behavior, and how neural networks learn. AI is available throughout, but students predict and plan before they generate code.</li>
+</ul>
+</section>
+<section id="the-spirit-of-the-courses" class="level2">
+<h2 class="anchored" data-anchor-id="the-spirit-of-the-courses">The spirit of the courses</h2>
+<ol type="1">
+<li><strong>Fundamentals as modes of thinking.</strong> Each week is named after an idea, such as making decisions or divide and conquer. The language feature comes in as the tool for that idea. Ideas outlast any language or tool.</li>
+<li><strong>Concrete before abstract.</strong> Every week is built around a mini project from everyday life. The project is the reason to learn the concept, and it reuses what earlier weeks taught.</li>
+<li><strong>Paper and code together.</strong> Each idea is met first on the blackboard, with paper and cards, and coded in Python within the same week.</li>
+<li><strong>Reading fluency over writing fluency.</strong> Students write enough small programs by hand to read, trace and judge code. Memorizing syntax is unnecessary.</li>
+<li><strong>Working with AI.</strong> The goal is the mental machinery to direct an AI and to check that what it produced does what was intended. When a result is unexpected, students learn to ask whether it comes from faulty logic, in their request or in the code, or from something true that they had not anticipated. From week 9 of Course 1, AI writes more of the code, and students read, test and judge it.</li>
+</ol>
+</section>
+<section id="the-programs-week-by-week" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="the-programs-week-by-week">The programs, week by week</h2>
+<p>The two programs follow. After them, we turn to what other universities are doing, what the research says, and the objections we expect.</p>
+<section id="course-1-foundations-of-algorithmic-thinking" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="course-1-foundations-of-algorithmic-thinking">Course 1: Foundations of algorithmic thinking</h3>
+<p>Course 1 starts from zero and gives students the core modes of algorithmic thinking, with the Python basics to express them. By the end, they can plan a program on paper, build it, read code written by others or by an AI, and judge whether it does what was intended.</p>
+<div class="column-page">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 18%">
+<col style="width: 32%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Idea</th>
+<th>Tools</th>
+<th>Mini projects and examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Precise instructions</td>
+<td>What an algorithm is: sequence, unambiguous steps, input and output. Python: running a script, <code>print</code>, <code>input</code>, reading an error message</td>
+<td>On paper, one student describes a drawing of simple shapes and a partner reproduces it without seeing it; the class finds which instructions were ambiguous. A recipe followed literally shows the same problem. In Python, a program asks for your name and birth year and says when you turn 100.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Keeping track</td>
+<td>Variables and assignment, state, data types (<code>int</code>, <code>float</code>, <code>str</code>), arithmetic operators, type conversion, hand tracing with a trace table</td>
+<td>A bill splitter takes the total, the tip percentage and the number of people, and prints each share rounded to the cent. Students trace it by hand and predict the output for three inputs before running it. A unit converter (km and miles, °C and °F) gives extra practice.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Making decisions</td>
+<td>Booleans, comparison operators, logical operators (<code>and</code>, <code>or</code>, <code>not</code>), conditionals (<code>if</code>, <code>elif</code>, <code>else</code>), nested conditions</td>
+<td>Rock-paper-scissors against the computer, which chooses with the <code>random</code> module. Students first write all nine combinations as a table on paper, then turn the table into conditions. A ticket-price calculator by age, with a discount on Tuesdays.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Doing things many times</td>
+<td><code>while</code> loops, <code>for</code> loops with <code>range</code>, counters and accumulators, loop conditions, <code>break</code></td>
+<td>A number-guessing game: the computer picks a number from 1 to 100, answers “higher” or “lower” and counts the attempts. Playing it on paper first, students discover that halving the range is the best strategy. A receipt totaler reads prices until a 0 and prints the total and the number of items.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Patterns in repetition</td>
+<td>Common loop patterns: max and min, linear search with early exit, counting; nested loops</td>
+<td>A step tracker receives 30 daily step counts and reports the best and worst day, the average, and the first day over 10,000. Bubble sort, first with a row of six cards on the desk, swapping neighbors until nothing moves, then in code with nested loops. Students count the passes.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Organizing information</td>
+<td>Lists: indexing, slicing, <code>append</code> and <code>remove</code>, membership with <code>in</code>, <code>len</code>, <code>for</code> loops over lists</td>
+<td>A shopping list. The user types items until “done”, and the program refuses duplicates, removes items as they are bought and shows how many are left. Stronger students add prices and a total, or group the items by supermarket aisle.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Building with pieces</td>
+<td>Functions: parameters, return values, scope; decomposition into small functions; strings as sequences</td>
+<td>Hangman. Students plan the pieces on paper first: choosing a word, showing progress (“_ a _ _ _”), checking a guess and counting lives. Each function is tested on its own before the game is assembled.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Remembering structure</td>
+<td>Dictionaries: keys, values, lookup, looping over items; reading text and CSV files</td>
+<td>A word counter reads a public-domain story, counts every word (ignoring case and punctuation) and prints the ten most common. A contact book stores names with phone numbers and birthdays, and answers whose birthday falls this month.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Checkpoint (no AI)</strong></td>
+<td>Paper tracing and a short live coding task</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Is this right?</td>
+<td>Testing with known cases, edge cases, <code>assert</code>, systematic debugging (hypothesis, prediction, test), the step-by-step debugger. <strong>AI enters:</strong> solve it yourself, then compare with the AI</td>
+<td>A bug hunt in printed versions of earlier projects with planted errors. Students write tests for the bill splitter: what about zero people, or a negative tip? They solve a small task, ask an AI for its version, and explain the differences.</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Divide and conquer</td>
+<td>Recursion: base case, recursive case, the call stack; recursion on lists and on 2D grids (lists of lists)</td>
+<td>Russian dolls: open each doll until the smallest (the base case). Merge sort by hand: eight cards are split until single, then merged in pairs, and the steps are counted against bubble sort. A maze drawn as a grid of walls and corridors is solved on paper by marking dead ends, then coded as a recursive solver that tries each direction and backtracks. Coding merge sort is optional.</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Reading and judging code</td>
+<td>Code reading and tracing, testing AI-generated code, spotting quiet errors (off-by-one, wrong condition, unhandled edge cases)</td>
+<td>Students receive AI-written versions of hangman and the maze solver with quiet errors, such as a repeated letter costing two lives or a solver stepping off the edge of the grid. They write tests that expose the errors. For each surprise, they decide whether it is a bug or correct behavior they had not expected.</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>From question to program</td>
+<td>Planning on paper (decomposition, data structures, test cases), then building with AI; combining all earlier tools</td>
+<td>Each student chooses a project, such as a study timetable, a budget tracker, a quiz game or an exercise log. They submit a one-page paper plan before writing any code, build the project with AI, and defend it in a 10-minute oral exam. In the oral, they explain one part and predict the effect of a change.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="course-2-further-modes-of-algorithmic-thinking" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="course-2-further-modes-of-algorithmic-thinking">Course 2: Further modes of algorithmic thinking</h3>
+<p>Course 2 builds on Course 1 with more powerful modes of thinking: efficiency, whole-array and table thinking, recursion revisited, optimization, networks, randomness, models that unfold step by step, and a first look at how neural networks learn. It assumes students have taken a first course in linear algebra. Several weeks open doors that other courses explore in depth; here students learn enough to recognize each idea and to keep learning on their own. Students use AI throughout, but they predict and plan before they generate code, and they verify what comes back.</p>
+<div class="column-page">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 18%">
+<col style="width: 32%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Idea</th>
+<th>Tools</th>
+<th>Mini projects and examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>How cost grows</td>
+<td>Counting operations, timing code with the <code>time</code> module, growth rates (linear, quadratic, logarithmic), the idea of Big-O notation; binary search</td>
+<td>Students time bubble sort and merge sort on lists of 1,000, 10,000 and 100,000 numbers, plot the results, and predict how long a million would take. The guessing game revisited: why does any number up to a million take at most 20 guesses? A word is found in a sorted list of 100,000 words with linear and binary search, counting comparisons.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Operating on everything at once</td>
+<td>NumPy arrays, element-wise operations, Boolean masks, aggregations (<code>sum</code>, <code>mean</code>, <code>max</code>) along an axis</td>
+<td>The step tracker from Course 1 rewritten without loops: one line for the average, one for the days over 10,000. A year of daily temperatures as an array: monthly means, the hottest week, and every day colder than the day before. Students first write the loop version, then the array version, and check that both agree.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Tables and relations</td>
+<td>pandas DataFrames: selecting, filtering, sorting, grouping with <code>groupby</code>, joining two tables with <code>merge</code></td>
+<td>A table of personal expenses: spending per category and per month, and the three most expensive weeks. A second table maps shops to categories and is joined to the first. On paper first, students sort and group printed rows by hand, then match them with the code.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Divide and conquer, and trying every path</td>
+<td>Merge sort and quicksort in code, recursion trees, choosing a pivot; backtracking as recursion that undoes its choices</td>
+<td>Sorting a large playlist by play count with both methods, then finding quicksort’s weak spot: an already sorted list with a naive pivot. The queens puzzle on a 4×4 board on paper, then a Sudoku solver that fills a cell, checks the rules, and backs up when stuck.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Taking the best step now</td>
+<td>Greedy algorithms; sorting by a key; counterexamples that show when greedy fails</td>
+<td>Making change with the fewest coins works greedily with coins of 1, 2, 5 and 10. With coins of 1, 3 and 4, greedy pays 6 as 4 + 1 + 1, while 3 + 3 is better. Scheduling the most meetings in a day by always taking the one that ends earliest.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Remembering answers</td>
+<td>Dynamic programming: memoization with dictionaries, building tables bottom-up</td>
+<td>Ways to climb a staircase taking one or two steps at a time: the plain recursive version slows down sharply, and a dictionary of saved answers fixes it. Counting paths across a grid, first by filling in a table on paper.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Thinking in networks</td>
+<td>Graphs: nodes and edges, adjacency lists as dictionaries of lists; breadth-first search with a queue (<code>collections.deque</code>) and shortest paths; depth-first search in passing</td>
+<td>A friendship network: who has the most friends, and who are the friends of friends? The fewest train changes between two stations on a metro map. The maze from Course 1 revisited as a graph: breadth-first search finds the shortest route, where the recursive solver found just any route.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Randomness as a tool</td>
+<td>The <code>random</code> module, Monte Carlo simulation, repeating experiments and averaging results</td>
+<td>Estimating π by throwing random darts at a square and counting how many land inside the circle, watching the estimate improve with more darts. The chance of rolling a total of 7 with two dice, simulated and then checked against the exact answer. A supermarket queue with random arrivals: how many cashiers keep the wait under five minutes?</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Change in small steps</td>
+<td>Time-step simulation: the current state plus a rule for change gives the next state (Euler’s method); step size and accuracy; plotting with <code>matplotlib</code></td>
+<td>A cup of coffee cooling toward room temperature, simulated minute by minute and compared with a thermometer reading. A population of rabbits that grows until food runs short. Students halve the time step and watch how the answer changes, then ask how small is small enough.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Simple rules, complex behavior</td>
+<td>Cellular automata on 2D arrays, neighborhoods, updating a whole grid at once; simple agent-based models</td>
+<td>Conway’s Game of Life: four rules, played on squared paper first, then animated in code. A forest fire spreading across a grid of trees, where the density of trees decides whether the fire burns out or sweeps through. A rumor spreading through the friendship network from week 7, day by day.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>How a network learns</td>
+<td>A neuron as a weighted sum plus a threshold; a layer as a matrix multiplication in NumPy; an error measure; training as small steps downhill (gradient descent), with slopes estimated by nudging each weight; backpropagation named as the fast way to do the same</td>
+<td>On paper, a single neuron decides pass or fail from hours studied and hours slept, and students adjust its weights by hand until it separates the examples. XOR shows what no single neuron can do, and a hidden layer fixes it. In code, a tiny network learns to separate two clouds of points, or to recognize letters drawn on a 5×5 grid, while students watch the error fall.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Capstone</td>
+<td>Combining modes, with AI writing much of the code; planning, testing and verification by the students</td>
+<td>A project of the students’ choosing, such as a route planner, a timetable scheduler or a simulation of a bike-sharing system. Students write the plan and the tests before generating code, and defend the result in an oral exam.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="what-others-are-doing" class="level2">
+<h2 class="anchored" data-anchor-id="what-others-are-doing">What others are doing</h2>
+<p>Several leading departments have reached similar conclusions: they keep the fundamentals, and they add code comprehension and practice without AI.</p>
+<ul>
+<li><strong>University of Washington</strong> redesigned its intro sequence, which is open to all majors, in autumn 2026 under the title <a href="https://courses.cs.washington.edu/courses/cse12x/26au/26au-whats-new.html">Learning to Program, Not to Code</a>. Its argument is that AI amplifies the skill of its user: the better students are at programming, the better the software they will produce with AI. Grades now weigh supervised assessments without AI more heavily, AI is allowed on take-home projects, and AI literacy is taught in a separate course.</li>
+<li><strong>Brown University.</strong> Fisler, Krishnamurthi and Littman <a href="https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/">argue</a> that an AI agent is a “flaky compiler”: powerful, but ambiguous and unreliable. Introductory courses should therefore teach program plans, test plans and reading code before writing it, so that students can stand behind the code they produce. They tried these ideas in an experimental course in spring 2026, with 19 students who had already had a semester of programming.</li>
+<li><strong>UC San Diego</strong> runs <a href="https://www.raspberrypi.org/blog/integrating-generative-ai-into-introductory-programming-classes/">CS1-LLM</a>, an intro course where two thirds of the students are not CS majors. Its exams test reading, testing and debugging code. The instructors report that some students felt too dependent on AI, and they are rebalancing toward foundational skills.</li>
+<li><strong>Fu Jen Catholic University</strong> in Taiwan teaches a <a href="https://link.springer.com/chapter/10.1007/978-3-032-33997-3_20">human-first Python course for non-CS majors</a>. Students attempt each problem themselves before using AI, then compare their code with the AI’s.</li>
+<li>A 2026 <a href="https://arxiv.org/html/2606.07545v1">curriculum framework for undergraduate CS in the AI era</a> stresses the lasting importance of abstraction, decomposition and algorithmic reasoning.</li>
+</ul>
+</section>
+<section id="what-the-research-says" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-research-says">What the research says</h2>
+<ul>
+<li><strong>AI too early gives the feeling of learning without the learning.</strong> In a field experiment with nearly 1,000 high-school students in Turkey, those who practiced with an unrestricted GPT-4 did 48% better during practice but scored 17% lower on a later exam without it. They also did not notice that they had learned less. A version that gave hints instead of answers largely avoided the harm (<a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., 2025</a>). Novice programmers using AI assistants likewise struggled once asked to <a href="https://arxiv.org/html/2507.22900">work without them</a>.</li>
+<li><strong>Learners misjudge their own progress.</strong> Conditions that speed up performance during training can fail to produce lasting learning, while some difficulties during training improve long-term performance. Learners also tend to read fast progress as real learning (<a href="https://serc.carleton.edu/resources/36564.html">Bjork, 1994</a>). These “desirable difficulties” explain why removing all friction can backfire.</li>
+<li><strong>The weakest students are hurt most.</strong> Stronger students tend to benefit from AI, while struggling students can experience <a href="https://arxiv.org/html/2611.14664">an illusion of competence</a>. Teaching foundations first is also an equity measure.</li>
+<li><strong>Hand tracing works.</strong> Students taught an <a href="https://faculty.washington.edu/ajko/papers/Xie2018TracingStrategies.pdf">explicit strategy for tracing code</a> on paper scored higher on tracing problems than a control group. Reading and tracing code are the skills needed to check AI output.</li>
+<li><strong>Paper exercises can scaffold coding.</strong> <a href="https://web.eecs.umich.edu/~xwanghci/papers/ICER22.pdf">Parsons problems</a>, where students arrange shuffled lines of code, help novices learn to write code.</li>
+<li><strong>Unplugged activities are promising but thinly evaluated.</strong> <a href="https://link.springer.com/chapter/10.1007/978-3-319-98355-4_29">CS Unplugged</a> is widely used, but it has had relatively little systematic evaluation, mostly with schoolchildren. We therefore pair each paper activity with coding in the same week, and use tracing and Parsons problems as the main paper work.</li>
+</ul>
+</section>
+<section id="anticipated-objections" class="level2">
+<h2 class="anchored" data-anchor-id="anticipated-objections">Anticipated objections</h2>
+<p><strong>“AI can write code now, so programming is a solved problem.”</strong> Writing syntax is largely solved, and these courses spend little time on it. Deciding what to ask for, and judging whether the result does what was intended, remain open problems. That is what the courses teach.</p>
+<p><strong>“Just teach students to use AI.”</strong> Prompting takes minutes to learn, and the tools change every few months. The University of Washington reached the same conclusion and moved AI literacy to a separate course.</p>
+<p><strong>“Students will use AI at home anyway.”</strong> That is why most of the grade comes from work done in class without AI: paper checks, live tracing and oral exams. AI is welcome in the second half of Course 1 and throughout Course 2.</p>
+<p><strong>“Why teach by hand what a machine does better?”</strong> Schools kept teaching arithmetic after calculators arrived, because number sense is what lets you notice a wrong answer. Hand tracing plays the same role for code.</p>
+<p><strong>“Tracing cannot keep up with the amount of code an AI writes.”</strong> That is true, and the Brown authors make the same point. Tracing small programs builds the mental model of how code runs; for larger AI-written programs, students rely on plans and tests, which weeks 9, 11 and 12 of Course 1 teach.</p>
+<p><strong>“Isn’t this a risky experiment?”</strong> Each component rests on established teaching practice and research, and the overall shift returns to fundamentals. Like any course, it will be reviewed as it runs, for example by comparing students’ results on assessments without AI with previous years.</p>
+</section>
+<section id="references-and-further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
+<ul>
+<li>Allen School, University of Washington (2026). <a href="https://courses.cs.washington.edu/courses/cse12x/26au/26au-whats-new.html">Learning to Program, Not to Code: A Vision Statement for CSE 12X and AI</a>.</li>
+<li>Bastani, H. et al.&nbsp;(2025). <a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning: Evidence from high school mathematics</a>. PNAS 122(26).</li>
+<li>Bell, T. &amp; Vahrenhold, J. (2018). <a href="https://link.springer.com/chapter/10.1007/978-3-319-98355-4_29">CS Unplugged: How Is It Used, and Does It Work?</a> Springer.</li>
+<li>Bjork, R. A. (1994). <a href="https://serc.carleton.edu/resources/36564.html">Memory and metamemory considerations in the training of human beings</a>. In J. Metcalfe &amp; A. Shimamura (Eds.), Metacognition: Knowing about Knowing (pp.&nbsp;185–205). MIT Press.</li>
+<li>Chen, H.-L. (2026). <a href="https://link.springer.com/chapter/10.1007/978-3-032-33997-3_20">Supporting Non-CS Undergraduates’ Logical Problem Solving Through Generative AI</a>. LTEC 2026, Springer CCIS vol.&nbsp;3106.</li>
+<li>Fisler, K., Krishnamurthi, S. &amp; Littman, M. (2026). <a href="https://cacm.acm.org/opinion/teaching-novice-computing-and-programming-in-the-agentic-ai-era/">Teaching Novice Computing and Programming in the Agentic AI Era</a>. Communications of the ACM.</li>
+<li>Hou, X., Ericson, B. &amp; Wang, X. (2022). <a href="https://web.eecs.umich.edu/~xwanghci/papers/ICER22.pdf">Using Adaptive Parsons Problems to Scaffold Write-Code Problems</a>. ICER 2022.</li>
+<li>Mau, Y. (2026). <a href="../student-judgment-ai/">What Do Students Need to Do for Themselves?</a></li>
+<li>Porter, L. &amp; Zingaro, D. <a href="https://www.raspberrypi.org/blog/integrating-generative-ai-into-introductory-programming-classes/">CS1-LLM at UC San Diego</a>. Raspberry Pi Foundation.</li>
+<li><a href="https://arxiv.org/html/2611.14664">Outcome Over Learning? Evidence from Student Use of AI Code Assistants for Unit Test Writing</a> (2026). arXiv.</li>
+<li><a href="https://arxiv.org/html/2606.07545v1">Reshaping Undergraduate Computer Science Education in the Generative AI Era</a> (2026). arXiv.</li>
+<li><a href="https://arxiv.org/html/2507.22900">New Kid in the Classroom: Exploring Student Perceptions of AI Coding Assistants</a> (2025). arXiv.</li>
+<li>Xie, B., Nelson, G. L. &amp; Ko, A. J. (2018). <a href="https://faculty.washington.edu/ajko/papers/Xie2018TracingStrategies.pdf">An Explicit Strategy to Scaffold Novice Program Tracing</a>. SIGCSE 2018.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/yairmau\.com\/share\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
